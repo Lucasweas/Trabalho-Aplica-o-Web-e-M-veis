@@ -1,0 +1,602 @@
+/* ============================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   HEADER (CABEÇALHO)
+   ============================================ */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 4px solid white;
+    margin: 0 auto 1rem auto;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+header p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   BOTÃO DE TEMA CLARO/ESCURO
+   ============================================ */
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* ============================================
+   MENU DE NAVEGAÇÃO
+   ============================================ */
+nav {
+    background-color: #333;
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #667eea;
+}
+
+nav a.active {
+    background-color: #667eea;
+    border-radius: 5px;
+}
+
+/* ============================================
+   MENU RESPONSIVO (HAMBÚRGUER)
+   ============================================ */
+.menu-toggle {
+    display: none;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 101;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background-color: #444;
+}
+
+/* ============================================
+   SEÇÕES PRINCIPAIS
+   ============================================ */
+section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    scroll-margin-top: 80px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+section h2 {
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+section ul {
+    list-style-position: inside;
+    margin-left: 1rem;
+}
+
+section li {
+    margin-bottom: 0.5rem;
+}
+
+.sub-skills {
+    list-style-type: circle;
+    margin-left: 2rem;
+    margin-top: 0.3rem;
+}
+
+/* ============================================
+   SEÇÃO SOBRE MIM
+   ============================================ */
+#about .about-content {
+    line-height: 1.8;
+}
+
+#about p {
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+#about strong {
+    color: #667eea;
+}
+
+/* ============================================
+   CONTATO
+   ============================================ */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: #667eea;
+    padding: 0.5rem 1rem;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+#contact h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+/* ============================================
+   FORMULÁRIO
+   ============================================ */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    transition: border 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn-submit {
+    background-color: #667eea;
+    color: white;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    background-color: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Mensagem de feedback (fallback caso modal não funcione) */
+#form-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.feedback-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.feedback-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ============================================
+   MODAL DE CONFIRMAÇÃO
+   ============================================ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: modalFadeIn 0.3s ease;
+}
+
+.modal-container {
+    background-color: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    overflow: hidden;
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-container.modal-show {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-header {
+    padding: 1rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+.modal-footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.modal-btn {
+    background-color: #667eea;
+    color: white;
+    border: none;
+    padding: 0.5rem 2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.modal-btn:hover {
+    background-color: #5a67d8;
+    transform: scale(1.05);
+}
+
+.modal-fade-out {
+    animation: modalFadeOut 0.3s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RODAPÉ
+   ============================================ */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    transition: background-color 0.3s ease;
+}
+
+/* ============================================
+   TEMA ESCURO
+   ============================================ */
+body.dark-theme {
+    background-color: #1a1a2e;
+    color: #eee;
+}
+
+body.dark-theme header {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+}
+
+body.dark-theme nav {
+    background-color: #0f0f1a;
+}
+
+body.dark-theme .menu-toggle {
+    background-color: #0f0f1a;
+}
+
+body.dark-theme section {
+    background-color: #16213e;
+    color: #eee;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+body.dark-theme section h2 {
+    color: #9b87f5;
+    border-bottom-color: #9b87f5;
+}
+
+body.dark-theme #about strong {
+    color: #9b87f5;
+}
+
+body.dark-theme .social-links a {
+    color: #9b87f5;
+    border-color: #9b87f5;
+}
+
+body.dark-theme .social-links a:hover {
+    background-color: #9b87f5;
+    color: #16213e;
+}
+
+body.dark-theme #contact h3 {
+    color: #eee;
+}
+
+body.dark-theme .btn-submit {
+    background-color: #9b87f5;
+}
+
+body.dark-theme .btn-submit:hover {
+    background-color: #7c6bc9;
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+    background-color: #0f0f1a;
+    border-color: #2d2d44;
+    color: #eee;
+}
+
+body.dark-theme .form-group input:focus,
+body.dark-theme .form-group textarea:focus {
+    border-color: #9b87f5;
+}
+
+body.dark-theme footer {
+    background-color: #0f0f1a;
+}
+
+body.dark-theme .modal-container {
+    background-color: #16213e;
+}
+
+body.dark-theme .modal-body {
+    color: #eee;
+}
+
+body.dark-theme .modal-footer {
+    border-top-color: #2d2d44;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    section {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .social-links a {
+        width: 80%;
+        text-align: center;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .nav-menu.nav-open {
+        display: flex;
+    }
+    
+    .nav-menu a {
+        display: block;
+        text-align: center;
+        padding: 1rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE PARA TABLETS
+   ============================================ */
+@media (min-width: 769px) and (max-width: 1024px) {
+    section {
+        margin: 2rem 1.5rem;
+        padding: 1.8rem;
+    }
+    
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* ============================================
+   ANIMAÇÕES EXTRAS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+section:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+section:nth-child(5) {
+    animation-delay: 0.4s;
+}

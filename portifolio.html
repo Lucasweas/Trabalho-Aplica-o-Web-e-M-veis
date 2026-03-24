@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Lucas Caetano</title>
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Cabeçalho com apresentação -->
+<header>
+  <h1>Lucas Caetano</h1>
+  
+  <img src="img/lucas-caetano.jpg" alt="Foto de Lucas Caetano" class="profile-img">
+  
+  <p>Assistente de TI | Cursando Engenharia de Software</p>
+  <p>Atuando na empresa COPAPEL</p>
+</header>
+
+<!-- Menu de navegação -->
+<nav>
+  <a href="#about">Sobre Mim</a>
+  <a href="#skills">Habilidades</a>
+  <a href="#experience">Experiência</a>
+  <a href="#education">Formação</a>
+  <a href="#contact">Contato</a>
+</nav>
+
+<!-- ============================================ -->
+<!-- SEÇÃO: SOBRE MIM (NOVA) -->
+<!-- ============================================ -->
+<section id="about">
+  <h2>Sobre Mim</h2>
+  <div class="about-content">
+    <p>
+      Olá! Meu nome é <strong>Lucas Caetano</strong>, sou Assistente de TI e atualmente curso 
+      <strong>Engenharia de Software</strong>. Tenho paixão por tecnologia e estou sempre em busca 
+      de aprender coisas novas para me desenvolver profissionalmente.
+    </p>
+    <p>
+      Atuo na empresa <strong>COPAPEL</strong>, onde tenho a oportunidade de aplicar meus conhecimentos 
+      em suporte de TI, manutenção de sistemas e análise de dados. Meu objetivo é me tornar um 
+      desenvolvedor de software completo, capaz de criar soluções eficientes e de qualidade.
+    </p>
+    <p>
+      Nos meus momentos livres, gosto de estudar novas tecnologias, trabalhar em projetos pessoais 
+      e compartilhar conhecimento com a comunidade. Este portfólio é um reflexo do meu trabalho e 
+      evolução na área de tecnologia.
+    </p>
+  </div>
+</section>
+
+<!-- Seção: Habilidades -->
+<section id="skills">
+  <h2>Habilidades</h2>
+  <ul>
+    <li>SQL (PostgreSQL)</li>
+    <li>HTML, CSS, JavaScript</li>
+    <li>
+      Manutenção de Sistemas
+      <ul class="sub-skills">
+        <li>SeSuite - Formulário</li>
+        <li>SeSuite - Processos</li>
+        <li>API's</li>
+      </ul>
+    </li>
+    <li>Pacote Office</li>
+  </ul>
+</section>
+
+<!-- Seção: Experiência -->
+<section id="experience">
+  <h2>Experiência / Projetos</h2>
+  <ul>
+    <li>Projetos de HTML e CSS da Faculdade que estão no meu repositório</li>
+    <li>Análise de Dados Acadêmica com SQL em banco de teste</li>
+  </ul>
+</section>
+
+<!-- Seção: Formação -->
+<section id="education">
+  <h2>Formação Acadêmica</h2>
+  <ul>
+    <li>Engenharia de Software (em andamento)</li>
+    <li>Microsoft Excel 2016 - Básico, Formatação de planilhas e de gráficos</li>
+    <li>Linguagem de Programação Python - Básico, Computer Programming, Specific Applications</li>
+  </ul>
+</section>
+
+<!-- Seção: Contato -->
+<section id="contact">
+  <h2>Contato</h2>
+  
+  <!-- Links sociais -->
+  <div class="social-links">
+    <a href="mailto:lucas.caetano@email.com">📧 Email</a>
+    <a href="https://www.linkedin.com/in/lucas-caetano-541956207/" target="_blank">🔗 LinkedIn</a>
+    <a href="https://github.com/Lucasweas?tab=repositories" target="_blank">🐙 GitHub</a>
+  </div>
+  
+  <!-- Formulário simplificado -->
+  <h3>Envie uma mensagem</h3>
+  <form id="contact-form">
+    <div class="form-group">
+      <label for="name">Nome:</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="message">Mensagem:</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn-submit">Enviar</button>
+  </form>
+  
+  <div id="form-feedback"></div>
+</section>
+
+<footer>
+  <p>© 2026 Lucas Caetano</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
