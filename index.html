@@ -3,131 +3,519 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio - Lucas Caetano</title>
-  
+  <title>Lucas Caetano | Portfólio</title>
+  <meta name="description" content="Portfólio de Lucas Caetano, Assistente de TI na COPAPEL e estudante de Engenharia de Software na Uninter. Automações, integrações de sistemas, dados e desenvolvimento web.">
+  <meta name="author" content="Lucas Caetano">
+  <meta name="theme-color" content="#111318">
+
+  <!-- Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lucas Caetano | Portfólio">
+  <meta property="og:description" content="Assistente de TI na COPAPEL e estudante de Engenharia de Software. Automações, dados e sistemas web.">
+  <meta property="og:url" content="https://lucasweas.github.io/Trabalho-Aplica-o-Web-e-M-veis/">
+  <meta property="og:image" content="https://lucasweas.github.io/Trabalho-Aplica-o-Web-e-M-veis/img/lucas-caetano-800.webp">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar") -->
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('theme'); } catch (e) {}
+      if (tema !== 'dark' && tema !== 'light') {
+        tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', tema);
+    })();
+  </script>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <!-- CSS Principal -->
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
-<!-- Cabeçalho com apresentação -->
-<header>
-  <h1>Lucas Caetano</h1>
-  
-  <img src="img/lucas-caetano.jpg" alt="Foto de Lucas Caetano" class="profile-img">
-  
-  <p>Assistente de TI | Cursando Engenharia de Software</p>
-  <p>Atuando na empresa COPAPEL</p>
+<!-- Ícones reutilizados na página -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3.5" width="7" height="6" rx="1.5"/><rect x="14" y="14.5" width="7" height="6" rx="1.5"/><path d="M6.5 9.5v4a2 2 0 0 0 2 2H14" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Cabeçalho fixo com navegação -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#inicio" aria-label="Lucas Caetano, voltar ao início">
+      <span class="brand-mark" aria-hidden="true">LC</span>
+      <span class="brand-name">Lucas Caetano</span>
+    </a>
+
+    <nav id="site-nav" class="nav" aria-label="Seções do portfólio">
+      <a href="#about">Sobre</a>
+      <a href="#skills">Habilidades</a>
+      <a href="#experience">Experiência</a>
+      <a href="#projects">Projetos</a>
+      <a href="#contact">Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+      </button>
+      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
 
-<!-- Menu de navegação -->
-<nav>
-  <a href="#about">Sobre Mim</a>
-  <a href="#skills">Habilidades</a>
-  <a href="#experience">Experiência</a>
-  <a href="#education">Formação</a>
-  <a href="#contact">Contato</a>
-</nav>
+<main id="conteudo">
 
-<!-- ============================================ -->
-<!-- SEÇÃO: SOBRE MIM (NOVA) -->
-<!-- ============================================ -->
-<section id="about">
-  <h2>Sobre Mim</h2>
-  <div class="about-content">
-    <p>
-      Olá! Meu nome é <strong>Lucas Caetano</strong>, sou Assistente de TI e atualmente curso 
-      <strong>Engenharia de Software</strong>. Tenho paixão por tecnologia e estou sempre em busca 
-      de aprender coisas novas para me desenvolver profissionalmente.
-    </p>
-    <p>
-      Atuo na empresa <strong>COPAPEL</strong>, onde tenho a oportunidade de aplicar meus conhecimentos 
-      em suporte de TI, manutenção de sistemas e análise de dados. Meu objetivo é me tornar um 
-      desenvolvedor de software completo, capaz de criar soluções eficientes e de qualidade.
-    </p>
-    <p>
-      Nos meus momentos livres, gosto de estudar novas tecnologias, trabalhar em projetos pessoais 
-      e compartilhar conhecimento com a comunidade. Este portfólio é um reflexo do meu trabalho e 
-      evolução na área de tecnologia.
-    </p>
+  <!-- ============================================ -->
+  <!-- APRESENTAÇÃO -->
+  <!-- ============================================ -->
+  <section id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Lucas Caetano</h1>
+        <p class="hero-role">Assistente de TI e estudante de Engenharia de Software.</p>
+        <p class="hero-lede">
+          Na COPAPEL, conecto processos, automações e dados: fluxos no SE Suite,
+          integrações com n8n e APIs, bancos PostgreSQL e MySQL e telas web.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Ver projetos</a>
+          <a class="btn btn-ghost" href="#contact">Entrar em contato</a>
+        </div>
+      </div>
+
+      <figure class="hero-photo">
+        <picture>
+          <source type="image/webp"
+                  srcset="img/lucas-caetano-480.webp 480w, img/lucas-caetano-800.webp 800w"
+                  sizes="(max-width: 680px) 92vw, 460px">
+          <img src="img/lucas-caetano.jpg" alt="Lucas Caetano, de braços cruzados e sorrindo, no escritório"
+               width="800" height="1377" fetchpriority="high">
+        </picture>
+
+        <!-- Janela de terminal: um fluxo de automação rodando -->
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>~/fluxos</span></div>
+          <ol class="terminal-body">
+            <li><span class="prompt">$</span> tail -f fluxos.log</li>
+            <li><span class="ok">[ok]</span> webhook recebido</li>
+            <li><span class="ok">[ok]</span> fluxo disparado</li>
+            <li><span class="ok">[ok]</span> dados gravados</li>
+            <li><span class="ok">[ok]</span> tela atualizada<span class="cursor"></span></li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SOBRE MIM -->
+  <!-- ============================================ -->
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <h2>Sobre mim</h2>
+        <p>
+          Olá! Sou o Lucas, Assistente de TI na <strong>COPAPEL</strong> e estudante de
+          <strong>Engenharia de Software</strong> na Uninter. Tenho paixão por tecnologia e gosto
+          de entender como os sistemas funcionam por dentro para resolver problemas reais de quem os usa.
+        </p>
+        <p>
+          No trabalho, desenvolvo fluxos e formulários no SE Suite, crio automações e integrações
+          com n8n, webhooks e APIs REST e SOAP, e trabalho com dados em PostgreSQL e MySQL. Alguns
+          desses projetos já estão em produção, como a priorização automática de demandas e a
+          pesquisa de satisfação pelo WhatsApp.
+        </p>
+        <p>
+          Meu objetivo é me tornar um desenvolvedor de software completo, capaz de criar soluções
+          eficientes e de qualidade. Nas horas livres, estudo novas tecnologias e desenvolvo
+          projetos pessoais.
+        </p>
+      </div>
+
+      <aside class="panel summary" aria-label="Resumo">
+        <h3>Em resumo</h3>
+        <dl>
+          <div><dt>Cargo atual</dt><dd>Assistente de TI</dd></div>
+          <div><dt>Empresa</dt><dd>COPAPEL</dd></div>
+          <div><dt>Graduação</dt><dd>Engenharia de Software, em andamento</dd></div>
+          <div><dt>Foco</dt><dd>Automação de processos, integração de sistemas, desenvolvimento web e SQL</dd></div>
+          <div><dt>Cidade</dt><dd>Joinville, SC</dd></div>
+        </dl>
+        <div class="summary-links">
+          <a href="https://www.linkedin.com/in/lucas-caetano-541956207/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
+          </a>
+          <a href="https://github.com/Lucasweas" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- HABILIDADES -->
+  <!-- ============================================ -->
+  <section id="skills" class="section zone">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Habilidades</h2>
+        <p>Tecnologias e ferramentas que uso no trabalho e nos estudos.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="card skill-card">
+          <span class="card-icon"><svg aria-hidden="true"><use href="#i-flow"/></svg></span>
+          <h3>Sistemas e APIs</h3>
+          <p>Processos no SE Suite e automações que conectam sistemas.</p>
+          <ul class="tags">
+            <li>SE Suite</li>
+            <li>n8n</li>
+            <li>Webhooks</li>
+            <li>APIs REST</li>
+            <li>SOAP</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <span class="card-icon"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+          <h3>Dados</h3>
+          <p>Consultas SQL e scripts Python para tratar e analisar dados.</p>
+          <ul class="tags">
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>Python</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <span class="card-icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+          <h3>Desenvolvimento web</h3>
+          <p>Telas e sistemas web responsivos.</p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>Node.js</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <span class="card-icon"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span>
+          <h3>Ferramentas</h3>
+          <p>Ambiente, versionamento e IA no dia a dia.</p>
+          <ul class="tags">
+            <li>Git</li>
+            <li>Docker</li>
+            <li>Linux</li>
+            <li>Excel</li>
+            <li>Claude Code</li>
+            <li>Gemini</li>
+            <li>DeepSeek</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- EXPERIÊNCIA E FORMAÇÃO -->
+  <!-- ============================================ -->
+  <section id="experience" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experiência e formação</h2>
+        <p>Onde aplico o que estudo e como venho construindo minha base técnica.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="timeline">
+          <h3 class="col-title">Experiência</h3>
+          <article class="entry">
+            <div class="entry-head">
+              <h4>Assistente de TI</h4>
+              <span class="badge">Atual</span>
+            </div>
+            <p class="entry-org">COPAPEL</p>
+            <ul class="entry-list">
+              <li>Fluxos e formulários no SE Suite.</li>
+              <li>Automações e integrações com n8n, webhooks e APIs REST e SOAP.</li>
+              <li>Consultas e scripts com PostgreSQL, MySQL e Python.</li>
+              <li>Ferramentas web internas, como o Kanban de demandas da TI.</li>
+              <li>Atendimento e suporte de TI aos usuários.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="education" class="timeline">
+          <h3 class="col-title">Formação</h3>
+          <article class="entry">
+            <div class="entry-head">
+              <h4>Engenharia de Software</h4>
+              <span class="badge">Em andamento</span>
+            </div>
+            <p class="entry-org">Centro Universitário Internacional Uninter</p>
+          </article>
+          <article class="entry">
+            <h4>Microsoft Excel 2016, básico</h4>
+            <p class="entry-org">Curso complementar</p>
+            <p class="entry-desc">Formatação de planilhas e de gráficos.</p>
+          </article>
+          <article class="entry">
+            <h4>Linguagem de Programação Python, básico</h4>
+            <p class="entry-org">Curso complementar</p>
+            <p class="entry-desc">Fundamentos de programação e aplicações específicas.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PROJETOS -->
+  <!-- ============================================ -->
+  <section id="projects" class="section zone">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projetos</h2>
+        <p>
+          Soluções que uso no dia a dia da TI e trabalhos da graduação. O código público está no
+          <a href="https://github.com/Lucasweas" target="_blank" rel="noopener">meu GitHub</a>.
+        </p>
+      </div>
+
+      <h3 class="col-title group-title">No trabalho <span>código privado</span></h3>
+      <div class="work-grid">
+        <article class="card work-card">
+          <div class="work-meta">
+            <span class="code">P-01</span>
+            <span class="status">Em uso</span>
+            <span class="private"><svg aria-hidden="true"><use href="#i-lock"/></svg> Privado</span>
+          </div>
+          <h4>Kanban de demandas</h4>
+          <p>Quadro de demandas da TI com 12 etapas, horas apontadas automaticamente e triagem de chamados com IA.</p>
+          <ul class="tags">
+            <li>JavaScript</li>
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
+            <li>n8n</li>
+          </ul>
+        </article>
+
+        <article class="card work-card">
+          <div class="work-meta">
+            <span class="code">P-02</span>
+            <span class="status">Em produção</span>
+            <span class="private"><svg aria-hidden="true"><use href="#i-lock"/></svg> Privado</span>
+          </div>
+          <h4>Score de prioridade</h4>
+          <p>Dá uma nota a cada demanda aberta no SE Suite, define o nível de prioridade e a ordem da fila de atendimento.</p>
+          <ul class="tags">
+            <li>n8n</li>
+            <li>PostgreSQL</li>
+            <li>SOAP</li>
+          </ul>
+        </article>
+
+        <article class="card work-card">
+          <div class="work-meta">
+            <span class="code">P-03</span>
+            <span class="status">Em produção</span>
+            <span class="private"><svg aria-hidden="true"><use href="#i-lock"/></svg> Privado</span>
+          </div>
+          <h4>Pesquisa no WhatsApp</h4>
+          <p>Envia a pesquisa de satisfação pelo WhatsApp depois do atendimento, com fila e limite de envios por dia.</p>
+          <ul class="tags">
+            <li>n8n</li>
+            <li>PostgreSQL</li>
+            <li>WhatsApp</li>
+          </ul>
+        </article>
+
+        <article class="card work-card">
+          <div class="work-meta">
+            <span class="code">P-04</span>
+            <span class="status">Primeira versão</span>
+            <span class="private"><svg aria-hidden="true"><use href="#i-lock"/></svg> Privado</span>
+          </div>
+          <h4>Radar de falhas</h4>
+          <p>Cruza as vulnerabilidades que atacantes já exploram (catálogo CISA KEV) com os sistemas que a empresa usa.</p>
+          <ul class="tags">
+            <li>Node.js</li>
+            <li>JavaScript</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="col-title group-title">Na faculdade</h3>
+      <div class="projects-grid">
+        <article class="card project-card">
+          <p class="project-kind">Aplicação Web e Móveis, Uninter</p>
+          <h4>Portfólio profissional</h4>
+          <p>
+            Este site. Layout responsivo com tema claro e escuro, menu para celular,
+            destaque da seção ativa e formulário de contato com validação em JavaScript.
+          </p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Lucasweas/Trabalho-Aplica-o-Web-e-M-veis" target="_blank" rel="noopener">
+              Ver código <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="project-kind">Primeiro trabalho da graduação</p>
+          <h4>Página de apresentação</h4>
+          <p>
+            Minha primeira página pessoal, feita com HTML e CSS: textos, listas, imagens,
+            tabela e um script simples em JavaScript.
+          </p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Lucasweas/Trabalho-uninter" target="_blank" rel="noopener">
+              Ver código <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="project-kind">Projeto acadêmico</p>
+          <h4>Análise de dados com SQL</h4>
+          <p>
+            Exploração de um banco de dados de teste em PostgreSQL, usando consultas SQL
+            para organizar, filtrar e resumir informações.
+          </p>
+          <ul class="tags">
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- CONTATO -->
+  <!-- ============================================ -->
+  <section id="contact" class="section contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <h2>Vamos conversar</h2>
+        <p>
+          Tem uma vaga, um projeto ou quer trocar uma ideia sobre automação e tecnologia?
+          Envie uma mensagem ou fale comigo diretamente.
+        </p>
+
+        <ul class="contact-list">
+          <li>
+            <a href="mailto:lucas.caetano@email.com">
+              <span class="contact-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span><small>E-mail</small>lucas.caetano@email.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/lucas-caetano-541956207/" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+              <span><small>LinkedIn</small>in/lucas-caetano</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Lucasweas" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+              <span><small>GitHub</small>@Lucasweas</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Formulário de contato (validação e envio simulado em script.js) -->
+      <form id="contact-form" class="panel contact-form" novalidate>
+        <h3>Envie uma mensagem</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensagem</label>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>© <span id="year">2026</span> Lucas Caetano. Feito com HTML, CSS e JavaScript.</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/lucas-caetano-541956207/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+      </a>
+      <a href="https://github.com/Lucasweas" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+      </a>
+      <a href="mailto:lucas.caetano@email.com" aria-label="E-mail">
+        <svg aria-hidden="true"><use href="#i-mail"/></svg>
+      </a>
+    </div>
   </div>
-</section>
-
-<!-- Seção: Habilidades -->
-<section id="skills">
-  <h2>Habilidades</h2>
-  <ul>
-    <li>SQL (PostgreSQL)</li>
-    <li>HTML, CSS, JavaScript</li>
-    <li>
-      Manutenção de Sistemas
-      <ul class="sub-skills">
-        <li>SeSuite - Formulário</li>
-        <li>SeSuite - Processos</li>
-        <li>API's</li>
-      </ul>
-    </li>
-    <li>Pacote Office</li>
-  </ul>
-</section>
-
-<!-- Seção: Experiência -->
-<section id="experience">
-  <h2>Experiência / Projetos</h2>
-  <ul>
-    <li>Projetos de HTML e CSS da Faculdade que estão no meu repositório</li>
-    <li>Análise de Dados Acadêmica com SQL em banco de teste</li>
-  </ul>
-</section>
-
-<!-- Seção: Formação -->
-<section id="education">
-  <h2>Formação Acadêmica</h2>
-  <ul>
-    <li>Engenharia de Software (em andamento)</li>
-    <li>Microsoft Excel 2016 - Básico, Formatação de planilhas e de gráficos</li>
-    <li>Linguagem de Programação Python - Básico, Computer Programming, Specific Applications</li>
-  </ul>
-</section>
-
-<!-- Seção: Contato -->
-<section id="contact">
-  <h2>Contato</h2>
-  
-  <!-- Links sociais -->
-  <div class="social-links">
-    <a href="mailto:lucas.caetano@email.com">📧 Email</a>
-    <a href="https://www.linkedin.com/in/lucas-caetano-541956207/" target="_blank">🔗 LinkedIn</a>
-    <a href="https://github.com/Lucasweas?tab=repositories" target="_blank">🐙 GitHub</a>
-  </div>
-  
-  <!-- Formulário simplificado -->
-  <h3>Envie uma mensagem</h3>
-  <form id="contact-form">
-    <div class="form-group">
-      <label for="name">Nome:</label>
-      <input type="text" id="name" name="name" required>
-    </div>
-    
-    <div class="form-group">
-      <label for="email">E-mail:</label>
-      <input type="email" id="email" name="email" required>
-    </div>
-    
-    <div class="form-group">
-      <label for="message">Mensagem:</label>
-      <textarea id="message" name="message" rows="4" required></textarea>
-    </div>
-    
-    <button type="submit" class="btn-submit">Enviar</button>
-  </form>
-  
-  <div id="form-feedback"></div>
-</section>
-
-<footer>
-  <p>© 2026 Lucas Caetano</p>
 </footer>
+
+<!-- Caixa modal de confirmação -->
+<dialog id="modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-message">
+  <span class="modal-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+  <h3 id="modal-title">Mensagem enviada!</h3>
+  <p id="modal-message">Em breve entrarei em contato.</p>
+  <button type="button" class="btn btn-primary modal-btn" data-close-modal>Fechar</button>
+</dialog>
 
 <script src="script.js"></script>
 </body>
